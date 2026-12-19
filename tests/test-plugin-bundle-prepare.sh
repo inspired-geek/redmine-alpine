@@ -211,6 +211,18 @@ env \
   bundle exec ruby -e 'require "rake"' ||
   fail "generated runtime bundle cannot load the plugin dependency"
 
+# A fresh container exec inherits image settings, not Puma's temporary bundle.
+(
+  cd "$app"
+  env PATH="$root/scripts:$PATH" TMPDIR="$runtime_tmp" \
+    BUNDLE_APP_CONFIG="$bundle_config" GEM_HOME="$test_gem_home" \
+    GEM_PATH="$test_gem_path" BUNDLE_WITHOUT=development:test \
+    HOME="$test_home" SECRET_KEY_BASE=fixture \
+    "$root/docker-entrypoint.sh" bundle exec ruby -e 'require "rake"'
+) || fail "a separate bundle exec command could not load the mounted plugin"
+cmp -s "$app/Gemfile.lock" "$tmp/original.lock" ||
+  fail "a separate bundle exec command modified the image lockfile"
+
 chmod -R u+w "$app"
 printf '%s\n' 'gem "redmine_alpine_missing_plugin_fixture", "= 1.0.0"' \
   >"$app/plugins/compatible/Gemfile"

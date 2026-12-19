@@ -160,6 +160,14 @@ assert_count 3 "BUNDLE_APP_CONFIG=/tmp/redmine-runtime-bundle/config"
 assert_count 3 "GEM_HOME=/tmp/redmine-runtime-bundle/gems"
 assert_count 3 "GEM_PATH=/tmp/redmine-runtime-bundle/gems:/read-only/gems:/default/gems"
 
+: >"$log"
+env PATH="$tmp/bin:$PATH" ENTRYPOINT_TEST_LOG="$log" \
+  ENTRYPOINT_TEST_STATE="$tmp/state" SECRET_KEY_BASE=secret \
+  "$entrypoint" bundle exec rails runner 'puts :ok'
+assert_count 1 "PLUGIN_PREPARE="
+assert_count 0 "exec rake"
+assert_count 1 "COMMAND=exec rails runner puts :ok BUNDLE_GEMFILE=/tmp/redmine-runtime-bundle/Gemfile"
+
 rm -rf "$tmp/state"
 mkdir "$tmp/state"
 : >"$log"

@@ -165,6 +165,14 @@ definition is used for migrations and Puma. A missing gem exits immediately
 with a build instruction instead of being retried as though the database were
 temporarily unavailable.
 
+For a separate command in a running container, use the entrypoint to prepare
+the plugin bundle for that process. For example, this lists migration status
+without running migrations automatically.
+
+~~~sh
+docker exec redmine docker-entrypoint bundle exec rake db:migrate:status
+~~~
+
 A volume mounted at `/usr/src/redmine/plugins` replaces the plugin directory
 from the image. Keep that volume synchronized with the plugin revisions used
 during the build, and review or recreate it when plugin code changes. Plugin

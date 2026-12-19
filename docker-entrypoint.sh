@@ -56,7 +56,8 @@ fi
 SECRET_KEY_BASE=$secret_key_base
 export SECRET_KEY_BASE
 
-if is_default_puma_command "$@"; then
+# Separate Rails and Rake processes also need a writable, private lockfile.
+if [ "${1:-}" = bundle ] && [ "${2:-}" = exec ]; then
   application_root=$(pwd -P)
   original_gem_path=${GEM_PATH:-${GEM_HOME:-}}
   REDMINE_APPLICATION_GEMFILE=$application_root/Gemfile

@@ -206,7 +206,7 @@ assert_running_application() {
   "$engine" exec \
     -e EXPECTED_REDMINE_VERSION="$redmine_version" \
     "$container" \
-    bundle exec rails runner '
+    docker-entrypoint bundle exec rails runner '
       actual = [
         Redmine::VERSION::MAJOR,
         Redmine::VERSION::MINOR,
