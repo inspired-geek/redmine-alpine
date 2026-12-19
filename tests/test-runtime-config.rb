@@ -126,6 +126,8 @@ def production_config(environment)
   with_environment(environment) do
     Rails.application = ProductionApplicationContract.new
     load PRODUCTION_APPEND
+    expected_secret = environment["SECRET_KEY_BASE"] || environment["REDMINE_SECRET_KEY_BASE"]
+    assert(ENV["SECRET_KEY_BASE"] == expected_secret, "unexpected production secret")
     Rails.application.config
   end
 end
@@ -296,11 +298,7 @@ ensure
   host_secret.nil? ? ENV.delete("SECRET_KEY_BASE") : ENV["SECRET_KEY_BASE"] = host_secret
 end
 
-with_environment("REDMINE_SECRET_KEY_BASE" => "legacy-exec-secret") do
-  Rails.application = ProductionApplicationContract.new
-  load PRODUCTION_APPEND
-  assert(ENV["SECRET_KEY_BASE"] == "legacy-exec-secret", "legacy secret alias")
-end
+production_config("SECRET_KEY_BASE" => "preferred", "REDMINE_SECRET_KEY_BASE" => "legacy")
 
 %w[PORT RAILS_MAX_THREADS WEB_CONCURRENCY].each do |key|
   begin

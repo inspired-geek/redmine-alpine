@@ -80,9 +80,17 @@ def main():
         )
         annotations = {} if args.omit_zstd_marker else {ZSTD_MARKER: "true"}
         manifest_descriptor = descriptor(IMAGE_MANIFEST, manifest, annotations)
+        # Production puts gzip first. Give it a different digest so selecting
+        # the first descriptor instead of the marked descriptor cannot pass.
+        gzip_manifest = encoded(
+            {**json.loads(manifest), "annotations": {"fixture.variant": "gzip"}}
+        )
         combined = encoded(
             {
-                "manifests": [manifest_descriptor],
+                "manifests": [
+                    descriptor(IMAGE_MANIFEST, gzip_manifest),
+                    manifest_descriptor,
+                ],
                 "mediaType": IMAGE_INDEX,
                 "schemaVersion": 2,
             }
@@ -95,7 +103,7 @@ def main():
             }
         )
 
-        for contents in (config, manifest, combined):
+        for contents in (config, gzip_manifest, manifest, combined):
             write_blob(root, contents)
         (root / "index.json").write_bytes(root_index)
         (root / "oci-layout").write_text(

@@ -46,6 +46,18 @@ case $1 in
   pull)
     [ "$2" = --quiet ]
     case $3 in oci:*:zstd-preflight) ;; *) exit 64 ;; esac
+    layout=${3#oci:}
+    python3 - "${layout%:zstd-preflight}/index.json" "$IMAGE_PREFLIGHT_TEST_METRICS" <<'PY'
+import json
+import sys
+from pathlib import Path
+
+selected, = json.loads(Path(sys.argv[1]).read_text())["manifests"]
+metrics = json.loads(Path(sys.argv[2]).read_text())
+assert selected["digest"] == metrics["content"]["zstd_chunked_manifest_digest"]
+assert selected["annotations"]["io.github.containers.compression.zstd"] == "true"
+assert selected["annotations"]["org.opencontainers.image.ref.name"] == "zstd-preflight"
+PY
     [ "${IMAGE_PREFLIGHT_EMPTY_IMAGE_ID:-0}" != 1 ] || exit 0
     printf '%s\n' fixture-zstd-image
     ;;
@@ -76,6 +88,7 @@ run_preflight() {
   env \
     IMAGE_PREFLIGHT_CONTAINER_TOOLS="$tmp/bin/container-tools" \
     IMAGE_PREFLIGHT_EXPECTED_TOOLCHAIN="$toolchain" \
+    IMAGE_PREFLIGHT_TEST_METRICS="$tmp/metrics.json" \
     IMAGE_PREFLIGHT_TEST_LOG="$log" \
     "$@"
 }
@@ -110,6 +123,16 @@ assert_preparation_failure() {
     fail "missing preflight diagnostic: $expected"
   [ ! -s "$log" ] || fail "invalid OCI input reached Podman: $expected"
 }
+
+python3 "$fixture_builder" --profile 7.0 \
+  --archive "$tmp/wrong-profile.oci.tar" --metrics "$tmp/wrong-profile.json"
+assert_preparation_failure 'metrics profile mismatch' \
+  "$tmp/wrong-profile.oci.tar" "$tmp/wrong-profile.json"
+
+cp "$tmp/rootfs.index.oci.tar" "$tmp/wrong-size.oci.tar"
+printf 'x' >>"$tmp/wrong-size.oci.tar"
+assert_preparation_failure 'index archive size mismatch' \
+  "$tmp/wrong-size.oci.tar" "$tmp/metrics.json"
 
 cp "$tmp/metrics.json" "$tmp/checksum-mismatch.json"
 python3 - "$tmp/checksum-mismatch.json" <<'PY'
