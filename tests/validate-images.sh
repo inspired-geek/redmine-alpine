@@ -131,7 +131,7 @@ profiles = catalog.fetch("profiles")
 expected_ids = %w[3.4 4.0 4.1 4.2 5.0 trunk 5.1 6.0 6.1 7.0]
 expected_tags = %w[
   3.4 4.0 4.1 4.2 5.0 trunk
-  5.1 5.1.13 6.0 6.0.10 6.1 6.1.3 7.0 7.0.0
+  5.1 5.1.13 6.0 6.0.13 6.1 6.1.7 7.0 7.0.4
 ]
 
 raise "profile matrix changed" unless profiles.map { |profile| profile.fetch("id") } == expected_ids
@@ -285,9 +285,9 @@ for token in \
   '4.2.11' \
   '5.0.6' \
   '5.1.13' \
-  '6.0.10' \
-  '6.1.3' \
-  '7.0.0' \
+  '6.0.13' \
+  '6.1.7' \
+  '7.0.4' \
   'Puma' \
   'previous Unicorn-based images' \
   'Alpine 3.24' \

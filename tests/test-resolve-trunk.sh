@@ -124,7 +124,7 @@ ruby -rjson -rdigest -rtime -e '
   abort "epoch" unless value.fetch("source_date_epoch") ==
     Time.parse("2026-07-01T12:34:56Z").to_i
   expected_base =
-    "ruby:3.4-alpine3.24@sha256:" + ("a" * 64)
+    "ruby:3.4.13-alpine3.24@sha256:" + ("a" * 64)
   expected_runtime =
     "alpine:3.24@sha256:28bd5fe8b56d1bd048e5babf5b10710ebe0bae67db86916198a6eec434943f8b"
   abort "builder base" unless value.fetch("builder_base") == expected_base

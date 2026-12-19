@@ -39,7 +39,7 @@ FIXTURE_GLOB = "tests/fixtures/catalog/*.json"
 
 PROFILE_ORDER = %w[3.4 4.0 4.1 4.2 5.0 trunk 5.1 6.0 6.1 7.0].freeze
 MANAGED_TAGS = %w[
-  3.4 4.0 4.1 4.2 5.0 trunk 5.1 5.1.13 6.0 6.0.10 6.1 6.1.3 7.0 7.0.0
+  3.4 4.0 4.1 4.2 5.0 trunk 5.1 5.1.13 6.0 6.0.13 6.1 6.1.7 7.0 7.0.4
 ].freeze
 
 VERSIONS = {
@@ -50,9 +50,9 @@ VERSIONS = {
   "5.0" => "5.0.6",
   "trunk" => "trunk",
   "5.1" => "5.1.13",
-  "6.0" => "6.0.10",
-  "6.1" => "6.1.3",
-  "7.0" => "7.0.0"
+  "6.0" => "6.0.13",
+  "6.1" => "6.1.7",
+  "7.0" => "7.0.4"
 }.freeze
 
 SOURCE_SHA256 = {
@@ -62,9 +62,9 @@ SOURCE_SHA256 = {
   "4.2" => "de4ce017c2ad0af94b2941259f356094f369b1b2c621b5a1dd8984a2cf10dc25",
   "5.0" => "488fe08f37a8eb1011415922a8ea743b7f38d8a7a5f8822950a34a375dcf08ee",
   "5.1" => "1a3d1039e474e787cebf223da148bf28373e4bca262197a53cfa6139640ebe5f",
-  "6.0" => "0f3f3a7159188fbd65a365519037ebe6882c6dace78d8630de22c570ff20ca77",
-  "6.1" => "61db3008c7fd18a3afc559ed656fd38fdf8df8220ac69598b319095183190b7a",
-  "7.0" => "857e9f8860c31e4c531389e5d93eea26488dba69830484a3b0aa904be615e90a"
+  "6.0" => "69b65c078b9f4ca19564aba600f634e9f41deaafd3229a386e885ad7c6df5a75",
+  "6.1" => "607d24bcbcb44665d3423ec214818150a61167c1d4e1a0d2b5ec020d766a85e3",
+  "7.0" => "0dbe5ecee80f68df2719e4c46f8cc956000c158ef609e56cde408eddeee533a5"
 }.freeze
 
 BASES = {
@@ -73,7 +73,7 @@ BASES = {
   "4.1" => "alpine:3.11@sha256:bcae378eacedab83da66079d9366c8f5df542d7ed9ab23bf487e3e1a8481375d",
   "4.2" => "alpine:3.14@sha256:0f2d5c38dd7a4f4f733e688e3a6733cb5ab1ac6e3cb4603a5dd564e5bfb80eed",
   "5.0" => "alpine:3.17@sha256:8fc3dacfb6d69da8d44e42390de777e48577085db99aa4e4af35f483eb08b989",
-  "trunk" => "ruby:3.4-alpine3.24",
+  "trunk" => "ruby:3.4.13-alpine3.24",
   "5.1" => "ruby:3.2-alpine3.23@sha256:d206c25708a44df6a7ce22213ee5da9fc0a9f7b31ce884429ba758db48abdc62",
   "6.0" => "ruby:3.3-alpine3.24@sha256:940f1f8ba78c93b303eb2a632b249792cf60435517da260f3a1b9c8b8f1e7dfe",
   "6.1" => "ruby:3.4-alpine3.24@sha256:c5a5064d190055633011c03aa800170cc36945ff3afb5f6c915329f92d6f1e00",
@@ -90,7 +90,7 @@ RUNTIME_BASES = {
 
 RUBY_VERSIONS = {
   "3.4" => "2.4.10", "4.0" => "2.6.8", "4.1" => "2.6.8",
-  "4.2" => "2.7.8", "5.0" => "3.1.5", "trunk" => "3.4.10",
+  "4.2" => "2.7.8", "5.0" => "3.1.5", "trunk" => "3.4.13",
   "5.1" => "3.2.11", "6.0" => "3.3.11", "6.1" => "3.4.10",
   "7.0" => "3.4.10"
 }.freeze
@@ -102,9 +102,9 @@ SOURCE_EPOCHS = {
   "4.2" => 1_696_056_002,
   "5.0" => 1_696_056_004,
   "5.1" => 1_781_551_502,
-  "6.0" => 1_781_551_504,
-  "6.1" => 1_781_551_506,
-  "7.0" => 1_782_853_202
+  "6.0" => 1_796_250_607,
+  "6.1" => 1_796_250_614,
+  "7.0" => 1_796_250_622
 }.freeze
 
 BUNDLER_VERSIONS = {
@@ -276,7 +276,7 @@ COMPATIBILITY_GEMS = {
     ["with_advisory_lock", nil]
   ],
   "trunk" => [
-    ["sqlite3", "=2.9.4"], ["mysql2", "~>0.5.0"],
+    ["sqlite3", "=2.10.2"], ["mysql2", "~>0.5.0"],
     ["with_advisory_lock", nil]
   ]
 }.freeze
@@ -336,9 +336,9 @@ DESCRIPTIONS = {
   "5.0" => "Redmine 5.0.6 on Alpine with Puma; unsupported compatibility release in the common mandatory build",
   "trunk" => "Redmine trunk upstream development snapshot on Alpine with Puma; common mandatory build for upstream development",
   "5.1" => "Redmine 5.1.13 on Alpine with Puma; unsupported release retained in the common mandatory build",
-  "6.0" => "Redmine 6.0.10 on Alpine with Puma; common mandatory build with important-security-fixes-only support",
-  "6.1" => "Redmine 6.1.3 on Alpine with Puma; common mandatory build with bug-fix and security support",
-  "7.0" => "Redmine 7.0.0 on Alpine with Puma; common mandatory build for the fully supported current stable release"
+  "6.0" => "Redmine 6.0.13 on Alpine with Puma; common mandatory build with important-security-fixes-only support",
+  "6.1" => "Redmine 6.1.7 on Alpine with Puma; common mandatory build with bug-fix and security support",
+  "7.0" => "Redmine 7.0.4 on Alpine with Puma; common mandatory build for the fully supported current stable release"
 }.freeze
 
 SIZE_BUDGETS = {

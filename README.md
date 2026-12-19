@@ -22,14 +22,14 @@ profiles use the same build graph without carrying a compiler toolchain.
 | `4.1` | `4.1` | 4.1.7 | Ruby 2.6.8 / Alpine 3.11 | 6.6.1 | Unsupported compatibility release |
 | `4.2` | `4.2` | 4.2.11 | Ruby 2.7.8 / Alpine 3.14 | 6.6.1 | Unsupported compatibility release |
 | `5.0` | `5.0` | 5.0.6 | Ruby 3.1.5 / Alpine 3.17 | 8.0.2 | Unsupported compatibility release |
-| `trunk` | `trunk` | Resolved upstream development snapshot | Ruby 3.4.10 / Alpine 3.24 | 8.0.2 | Development snapshot |
+| `trunk` | `trunk` | Resolved upstream development snapshot | Ruby 3.4.13 / Alpine 3.24 | 8.0.2 | Development snapshot |
 | `5.1` | `5.1`, `5.1.13` | 5.1.13 | Ruby 3.2.11 / Alpine 3.23 | 8.0.2 | Unsupported compatibility release |
-| `6.0` | `6.0`, `6.0.10` | 6.0.10 | Ruby 3.3.11 / Alpine 3.24 | 8.0.2 | Important security fixes only |
-| `6.1` | `6.1`, `6.1.3` | 6.1.3 | Ruby 3.4.10 / Alpine 3.24 | 8.0.2 | Bug-fix and security support |
-| `7.0` | `7.0`, `7.0.0` | 7.0.0 | Ruby 3.4.10 / Alpine 3.24 | 8.0.2 | Current stable release |
+| `6.0` | `6.0`, `6.0.13` | 6.0.13 | Ruby 3.3.11 / Alpine 3.24 | 8.0.2 | Important security fixes only |
+| `6.1` | `6.1`, `6.1.7` | 6.1.7 | Ruby 3.4.10 / Alpine 3.24 | 8.0.2 | Bug-fix and security support |
+| `7.0` | `7.0`, `7.0.4` | 7.0.4 | Ruby 3.4.10 / Alpine 3.24 | 8.0.2 | Current stable release |
 
-Series tags and `trunk` are moving aliases. Exact tags `5.1.13`, `6.0.10`,
-`6.1.3`, and `7.0.0` are immutable after their first verified publication.
+Series tags and `trunk` are moving aliases. Exact tags `5.1.13`, `6.0.13`,
+`6.1.7`, and `7.0.4` are immutable after their first verified publication.
 The older tag names remain available in the same package; the pipeline does not
 invent patch aliases for them.
 
